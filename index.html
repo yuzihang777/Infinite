@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinite Studio - AI 视频指挥中心</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="studio-shell" aria-label="Infinite Studio AI 视频指挥中心">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div>
+            <div class="brand-name">Infinite Studio</div>
+            <div class="project-name">霓虹神话 / 场景架构</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="mode-pill" type="button" data-mode-button>模式：等待确认</button>
+          <button class="primary-button" type="button" data-generate-button>生成视频</button>
+        </div>
+      </header>
+
+      <aside class="left-panel" aria-label="Agent 指挥台">
+        <section class="panel-section">
+          <div class="section-label">AGENT 团队</div>
+          <div class="agent-list" data-agent-list></div>
+        </section>
+        <section class="panel-section panel-card">
+          <div class="section-label">主动性</div>
+          <div class="segmented-control" data-autonomy-control>
+            <button class="segment is-active" type="button" data-mode="confirm">等待确认</button>
+            <button class="segment" type="button" data-mode="auto">全权处理</button>
+          </div>
+        </section>
+        <section class="panel-section panel-card queue-section">
+          <div class="section-label">任务队列</div>
+          <div class="queue-list" data-queue-list></div>
+        </section>
+        <div class="credit-card">
+          <span>预计额度</span>
+          <strong data-credit-estimate>12</strong>
+        </div>
+      </aside>
+
+      <main class="canvas-wrap" aria-label="无限画布">
+        <div class="canvas-toolbar">画布 72% / 吸附栅格开启</div>
+        <div class="canvas" data-canvas></div>
+        <div class="state-drawer" data-state-drawer aria-label="状态示例"></div>
+      </main>
+
+      <aside class="right-panel" aria-label="对话、记忆和输出">
+        <nav class="tabs" aria-label="右侧面板标签" role="tablist">
+          <button id="tab-chat" class="tab is-active" type="button" data-tab="chat" role="tab" aria-selected="true" aria-controls="panel-chat">对话</button>
+          <button id="tab-memory" class="tab" type="button" data-tab="memory" role="tab" aria-selected="false" aria-controls="panel-memory">记忆</button>
+          <button id="tab-output" class="tab" type="button" data-tab="output" role="tab" aria-selected="false" aria-controls="panel-output">输出</button>
+        </nav>
+        <section id="panel-chat" class="tab-panel" data-panel="chat" role="tabpanel" aria-labelledby="tab-chat"></section>
+        <section id="panel-memory" class="tab-panel is-hidden" data-panel="memory" role="tabpanel" aria-labelledby="tab-memory"></section>
+        <section id="panel-output" class="tab-panel is-hidden" data-panel="output" role="tabpanel" aria-labelledby="tab-output"></section>
+        <form class="command-box" data-command-form>
+          <label class="section-label" for="commandInput">命令</label>
+          <div class="command-row">
+            <input id="commandInput" name="command" autocomplete="off" value="基于这个剧情节点发展三种视觉方向" />
+            <button type="submit" class="icon-button" aria-label="发送命令">发送</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
